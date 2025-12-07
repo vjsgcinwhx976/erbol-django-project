@@ -15,3 +15,6 @@ media/
 # IDE
 .vscode/
 .idea/
+# временные файлы nano
+*.swp
+*.save
