@@ -1,13 +1,5 @@
 from rest_framework import serializers
-from .models import (
-    Kurs,
-    Sertificat,
-    Student,
-    Worker,
-    Study,
-    Job,
-    CompanyContact
-)
+from .models import Kurs, Sertificat, Student, Worker, Study, Job, CompanyContact
 
 class KursSerializer(serializers.ModelSerializer):
     class Meta:

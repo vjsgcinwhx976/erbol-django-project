@@ -18,3 +18,5 @@ media/
 # временные файлы nano
 *.swp
 *.save
+env
+.idea

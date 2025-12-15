@@ -1,6 +1,5 @@
 from django.db import models
 
-
 class Kurs(models.Model):
     name = models.CharField(max_length=100)
     title = models.CharField(max_length=40)
@@ -18,27 +17,22 @@ class Student(models.Model):
     cource = models.CharField(max_length=50)
     start_study = models.DateField()
     end_study = models.DateField(null=True, blank=True)
-    category = models.ForeignKey(Kurs, on_delete=models.CASCADE, null=True,blank=True)
+    category = models.ForeignKey(Kurs, on_delete=models.CASCADE, null=True, blank=True)
 
 class Worker(models.Model):
-        name = models.CharField(max_length=100)
-        category = models.CharField(max_length=50)
-
-        start_date = models.DateField(null=True, blank=True)
-        workplace = models.CharField(max_length=120, null=True, blank=True)
-        end_date = models.DateField(null=True, blank=True)
-        salary = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
-
+    name = models.CharField(max_length=100)
+    category = models.CharField(max_length=50)
+    start_date = models.DateField(null=True, blank=True)
+    workplace = models.CharField(max_length=120, null=True, blank=True)
+    end_date = models.DateField(null=True, blank=True)
+    salary = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
 
 class Study(models.Model):
     full_name = models.CharField(max_length=150)
     phone = models.CharField(max_length=25)
     email = models.EmailField()
-
-    def str(self):
-        return f"{self.full_name}"
-
-
+    def __str__(self):
+        return self.full_name
 
 class Job(models.Model):
     full_name = models.CharField(max_length=150)
@@ -46,11 +40,8 @@ class Job(models.Model):
     email = models.EmailField()
     desired_position = models.CharField(max_length=100)
     desired_salary = models.CharField(max_length=50)
-
-    def str(self):
-        return f"{self.full_name}"
-
-
+    def __str__(self):
+        return self.full_name
 
 class CompanyContact(models.Model):
     email = models.EmailField()
@@ -58,6 +49,5 @@ class CompanyContact(models.Model):
     phone = models.CharField(max_length=25)
     address = models.CharField(max_length=255)
     logo_url = models.URLField(help_text="Ссылка на логотип компании")
-
-    def str(self):
+    def __str__(self):
         return f"Контакты компании: {self.email}"
