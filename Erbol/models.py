@@ -51,3 +51,5 @@ class CompanyContact(models.Model):
     logo_url = models.URLField(help_text="Ссылка на логотип компании")
     def __str__(self):
         return f"Контакты компании: {self.email}"
+
+
